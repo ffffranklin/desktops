@@ -173,5 +173,8 @@ brew install minikube
 # Add kubectl
 brew install kubectl
 
+# Add airdrop with localsend
+brew install --cask localsend
+
 # Remove outdated versions from the cellar.
 brew cleanup
