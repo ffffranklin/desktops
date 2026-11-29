@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# bin/stop: Shutdown vm environment
+
+set -e
+
+vagrant down deb-dev

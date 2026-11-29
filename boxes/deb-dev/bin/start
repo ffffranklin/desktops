@@ -1,0 +1,7 @@
+#!/bin/sh
+
+# bin/setup: Set up environment by configuration or installing new software.
+
+set -e
+
+vagrant up deb-dev --no-provision

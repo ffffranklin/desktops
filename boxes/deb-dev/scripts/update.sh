@@ -5,3 +5,5 @@
 set -e
 
 echo "Nothing to further update"
+
+/vagrant/scripts/setup.sh
