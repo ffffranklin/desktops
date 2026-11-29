@@ -4,4 +4,4 @@
 
 set -e
 
-vagrant down deb-dev
+vagrant halt deb-dev
