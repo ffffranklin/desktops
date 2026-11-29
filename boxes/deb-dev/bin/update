@@ -1,0 +1,9 @@
+#!/bin/sh
+
+# script/update: Update application to run for its current checkout.
+
+set -e
+
+vagrant rsync deb-dev
+vagrant provision --provision-with update
+
