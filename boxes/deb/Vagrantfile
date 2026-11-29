@@ -79,21 +79,26 @@ Vagrant.configure("2") do |config|
   # Enable provisioning with a shell script. Additional provisioners such as
   # Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
   # documentation for more information about their specific syntax and use.
-  config.vm.provision "shell", inline: <<-SHELL
-    apt-get update
-    apt-get dist-upgrade -y
+  config.vm.provision "shell", privilaged: false, inline: <<-SHELL
+    sudo apt-get update
+    sudo apt-get dist-upgrade -y
 
-    # Home brew install dependencies
-    apt-get install -y build-essential procps curl file git python-is-python3
+    # Homebrew install dependencies
+    sudo apt-get install -y build-essential procps curl file git python-is-python3
 
     # Install homebrew
-    mkdir -p /home/linuxbrew/.linuxbrew
-    git clone --depth=1 https://github.com/Homebrew/brew /home/linuxbrew/.linuxbrew/Homebrew
-    mkdir -p /home/linuxbrew/.linuxbrew/bin
-    ln -s ../Homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
-    chown -R vagrant /home/linuxbrew/.linuxbrew
+    sudo mkdir -p /home/linuxbrew/.linuxbrew
+    sudo git clone --depth=1 https://github.com/Homebrew/brew /home/linuxbrew/.linuxbrew/Homebrew
+    sudo mkdir -p /home/linuxbrew/.linuxbrew/bin
+    sudo ln -s ../Homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
+    sudo chown -R $(whoami) /home/linuxbrew/.linuxbrew
 
     echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
     eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+
+    brew --version
+    brew doctor
+    # Recommended by install script
+    brew install gcc
   SHELL
 end
