@@ -13,5 +13,5 @@ else
     command -v zsh | sudo tee -a /etc/shells
 fi
 
-echo "==> Set \"zsh\" as default shell…"
-sudo chsh -s $(which zsh) $(whoami)
+# echo "==> Set \"zsh\" as default shell…"
+# sudo chsh -s $(which zsh) $(whoami)
