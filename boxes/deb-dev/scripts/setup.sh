@@ -27,4 +27,8 @@ exec $HOME/Projects/desktops/lib/bash/bootstrap.sh --force
 #----- BASH ENDS ------#
 
 #----- NODE BEGINS ------#
+
+echo "==> Install latest LTS version of NodeJS (with pnpm)…"
+fnm install --lts --install-if-missing --corepack-enabled
+
 #----- NODE ENDS ------#
