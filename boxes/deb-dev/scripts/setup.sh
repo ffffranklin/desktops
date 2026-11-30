@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/env bash
 
 # script/setup: Set up environment by configuration or installing new software.
 
@@ -22,13 +22,17 @@ fi
 #----- BASH BEGINS ------#
 
 echo "==> Bootstrap bash dotfiles…"
-exec $HOME/Projects/desktops/lib/bash/bootstrap.sh --force
+$HOME/Projects/desktops/lib/bash/bootstrap.sh --force
 
 #----- BASH ENDS ------#
 
 #----- NODE BEGINS ------#
 
-echo "==> Install latest LTS version of NodeJS (with pnpm)…"
-fnm install --lts --install-if-missing --corepack-enabled
+echo "==> Install latest LTS version of NodeJS…"
+eval "$(fnm env --use-on-cd --shell bash)"
+fnm install --lts
+
+echo "==> Install NodeJS corepack (for pnpm)…"
+npm install -g corepack && corepack enable
 
 #----- NODE ENDS ------#
