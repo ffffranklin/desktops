@@ -18,5 +18,5 @@ if [[ -d /home/vagrant/Projects/desktops ]]
 then
 	echo "desktops exists, skipping..."
 else
-	git clone https://github.com:ffffranklin/desktops /home/vagrant/Projects/desktops
+	git clone https://github.com/ffffranklin/desktops /home/vagrant/Projects/desktops
 fi
