@@ -32,7 +32,19 @@ echo "==> Install latest LTS version of NodeJS…"
 eval "$(fnm env --use-on-cd --shell bash)"
 fnm install --lts
 
-echo "==> Install NodeJS corepack (for pnpm)…"
-npm install -g corepack && corepack enable
+if ! which corepack &> /dev/null && [ ! -x "$(which corepack)" ]; then
+    echo "==> Install NodeJS corepack (for pnpm)…"
+    npm install -g corepack && corepack enable
+fi;
 
 #----- NODE ENDS ------#
+
+#----- LLAMA BEGINS ------#
+
+# echo "==> Install build deps for llama.cpp"
+# sudo apt-get install gcc-multilib
+
+echo "==> Install llama.cpp…"
+/vagrant/scripts/update_llama_cpp.sh
+
+#----- LLAMA ENDS ------#
