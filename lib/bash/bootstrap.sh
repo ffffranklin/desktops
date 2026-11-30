@@ -6,9 +6,10 @@ function doIt() {
 	rsync --exclude ".git/" --exclude "to-be-ported" --exclude ".DS_Store" --exclude "bootstrap.sh" \
 		--exclude "README.md" --exclude "LICENSE-MIT.txt" -avh --no-perms . ~;
 
-	[ ! -d ~/.vim/swaps ] && mkdir ~/.vim/swaps
-	[ ! -d ~/.vim/backups ] && mkdir ~/.vim/backups
-	[ ! -d ~/.vim/undo ] && mkdir ~/.vim/undo
+	[ ! -d ~/.vim ] && mkdir -p ~/.vim
+	[ ! -d ~/.vim/swaps ] && mkdir -p ~/.vim/swaps
+	[ ! -d ~/.vim/backups ] && mkdir -p ~/.vim/backups
+	[ ! -d ~/.vim/undo ] && mkdir -p ~/.vim/undo
 
 	source ~/.bash_profile;
 }

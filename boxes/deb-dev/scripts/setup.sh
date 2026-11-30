@@ -4,7 +4,8 @@
 
 /vagrant/scripts/bootstrap.sh
 
-# Set-up zsh as default shell
+#----- ZSH BEGINS ------#
+
 if grep -Fxq "zsh" /etc/shells
 then
     echo "==> Regisration found for \"zsh\"…"
@@ -15,3 +16,15 @@ fi
 
 # echo "==> Set \"zsh\" as default shell…"
 # sudo chsh -s $(which zsh) $(whoami)
+
+#----- ZSH ENDS ------#
+
+#----- BASH BEGINS ------#
+
+echo "==> Bootstrap bash dotfiles…"
+exec $HOME/Projects/desktops/lib/bash/bootstrap.sh --force
+
+#----- BASH ENDS ------#
+
+#----- NODE BEGINS ------#
+#----- NODE ENDS ------#

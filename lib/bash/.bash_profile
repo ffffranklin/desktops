@@ -52,6 +52,11 @@ if [ -f $HOME/.nvm/nvm.sh ]; then
 	[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" # This loads nvm
 fi;
 
+#Add fnm
+if which fnm &> /dev/null && [ -x "$(which fnm)" ]; then
+	eval "$(fnm env --use-on-cd --shell bash)"
+fi;
+
 # Enable tab completion for `g` by marking it as an alias for `git`
 if type _git &> /dev/null && [ -f /usr/local/etc/bash_completion.d/git-completion.bash ]; then
 	complete -o default -o nospace -F _git g;
@@ -65,3 +70,8 @@ if [[ "$OSTYPE" == "darwin" ]]; then
     export SDKMAN_DIR=$(brew --prefix sdkman-cli)/libexec
     [[ -s "${SDKMAN_DIR}/bin/sdkman-init.sh" ]] && source "${SDKMAN_DIR}/bin/sdkman-init.sh"
 fi
+
+# Brew
+if [ -f /home/linuxbrew/.linuxbrew/bin/brew ]; then
+	eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+fi;

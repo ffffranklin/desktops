@@ -1,3 +1,8 @@
 
-brew "rsync"
+# Shell
 brew "zsh"
+# Node manager
+brew "fnm"
+# Editor
+brew "vim"
+brew "neovim"
