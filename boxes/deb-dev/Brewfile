@@ -6,6 +6,5 @@ brew "fnm"
 # Editor
 brew "vim"
 brew "neovim"
-# Build Essentials
-brew "cmake" # for llama.cpp
-brew "ninja" # for llama.cpp
+# AI Tools - Opencode
+brew "opencode"

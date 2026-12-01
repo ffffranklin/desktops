@@ -41,10 +41,16 @@ fi;
 
 #----- LLAMA BEGINS ------#
 
-# echo "==> Install build deps for llama.cpp"
-# sudo apt-get install gcc-multilib
+if [ ! -d ~/Workspace/llms/llama.cpp/build-hip ]; then
+    echo "==> llama.cpp server build not detected"
 
-echo "==> Install llama.cpp…"
-/vagrant/scripts/update_llama_cpp.sh
+    echo "==> Install build deps for llama.cpp"
+    sudo apt-get install build-essential gcc-multilib cmake ninja-build
+
+    echo "==> Install llama.cpp…"
+    /vagrant/scripts/update_llama_cpp.sh
+else
+    echo "==> llama.cpp server build detected, continuing…"
+fi;
 
 #----- LLAMA ENDS ------#

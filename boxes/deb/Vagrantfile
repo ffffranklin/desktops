@@ -98,7 +98,5 @@ Vagrant.configure("2") do |config|
 
     brew --version
     brew doctor
-    # Recommended by install script
-    brew install gcc
   SHELL
 end

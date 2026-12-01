@@ -16,7 +16,7 @@ git -C "$repo" pull --rebase
 echo "==> Generate llama.cp cmake build files…"
 # DLLAMA_NATIVE=OFF for virtualbox
 # @inspiredby https://github.com/ggml-org/llama.cpp/issues/4944#issuecomment-1892059042
-cmake -S "$repo" -B "$build_dir" -G Ninja \
+/usr/bin/cmake -S "$repo" -B "$build_dir" -G Ninja \
     -DGGML_HIP=OFF \
 		-DLLAMA_NATIVE=OFF \
     -DCMAKE_BUILD_TYPE=Release
@@ -25,4 +25,4 @@ cmake -S "$repo" -B "$build_dir" -G Ninja \
 # 	 -DCMAKE_BUILD_TYPE=Release
 
 echo "==> Build llama.cpp server executable…"
-cmake --build "$build_dir" --config Release -j "$(nproc)" --target llama-server llama-bench
+/usr/bin/cmake --build "$build_dir" --config Release -j "$(nproc)" --target llama-server llama-bench
