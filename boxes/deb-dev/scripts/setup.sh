@@ -45,7 +45,7 @@ if [ ! -d ~/Workspace/llms/llama.cpp/build-hip ]; then
     echo "==> llama.cpp server build not detected"
 
     echo "==> Install build deps for llama.cpp"
-    sudo apt-get install build-essential gcc-multilib cmake ninja-build
+    sudo apt-get install build-essential gcc-multilib cmake ninja-build libssl-dev
 
     echo "==> Install llama.cpp…"
     /vagrant/scripts/update_llama_cpp.sh
