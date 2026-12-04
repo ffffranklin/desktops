@@ -18,7 +18,7 @@ echo "==> Generate llama.cp cmake build files…"
 # @inspiredby https://github.com/ggml-org/llama.cpp/issues/4944#issuecomment-1892059042
 /usr/bin/cmake -S "$repo" -B "$build_dir" -G Ninja \
     -DGGML_HIP=OFF \
-		-DLLAMA_NATIVE=OFF \
+	-DLLAMA_NATIVE=OFF \
     -DCMAKE_BUILD_TYPE=Release
 #    -DGGML_HIP=ON \
 #    -DAMDGPU_TARGETS="$target" \

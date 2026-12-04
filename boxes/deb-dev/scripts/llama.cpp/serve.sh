@@ -366,7 +366,8 @@ printf '  context: %s\n' "$ctx"
 printf '  listen:  http://%s:%s/v1\n' "$host" "$port"
 printf '  reasoning: %s\n' "$reasoning"
 
-exec env ROCBLAS_USE_HIPBLASLT=1 "$llama_server" \
+# exec env ROCBLAS_USE_HIPBLASLT=1 "$llama_server" \
+exec env \
     --model "$model" \
     --alias "$alias_name" \
     --host "$host" \

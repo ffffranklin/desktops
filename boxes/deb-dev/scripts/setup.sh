@@ -48,7 +48,7 @@ if [ ! -d ~/Workspace/llms/llama.cpp/build-hip ]; then
     sudo apt-get install build-essential gcc-multilib cmake ninja-build libssl-dev
 
     echo "==> Install llama.cpp…"
-    /vagrant/scripts/update_llama_cpp.sh
+    /vagrant/scripts/llama.cpp/update.sh
 else
     echo "==> llama.cpp server build detected, continuing…"
 fi;
