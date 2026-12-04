@@ -3,6 +3,7 @@
 # script/setup: Set up environment by configuration or installing new software.
 
 /vagrant/scripts/bootstrap.sh
+/vagrant/scripts/projects.sh
 
 #----- ZSH BEGINS ------#
 
@@ -45,10 +46,16 @@ if [ ! -d ~/Workspace/llms/llama.cpp/build-hip ]; then
     echo "==> llama.cpp server build not detected"
 
     echo "==> Install build deps for llama.cpp"
-    sudo apt-get install build-essential gcc-multilib cmake ninja-build libssl-dev
+    sudo apt-get install -y build-essential gcc-multilib cmake ninja-build
+
+    echo "==> Remove conflicting brew packages"
+    brew uninstall --ignore-dependencies gcc binutils
 
     echo "==> Install llama.cpp…"
     /vagrant/scripts/llama.cpp/update.sh
+
+    echo "==> Restore conflicting brew packages as deps"
+    brew install --as-dependency -y gcc binutils
 else
     echo "==> llama.cpp server build detected, continuing…"
 fi;
