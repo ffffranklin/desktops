@@ -6,12 +6,16 @@ build_dir="${LLAMA_CPP_BUILD_DIR:-$repo/build-hip}"
 target="${LLAMA_AMDGPU_TARGETS:-gfx1151}"
 
 if [[ ! -d "$repo/.git" ]]; then
+    echo "==> llama.cpp repo not present.  Cloning from github…"
     mkdir -p "$(dirname "$repo")"
     git clone --depth=1 https://github.com/ggml-org/llama.cpp "$repo"
 fi
 
-echo "==> Pull latest form llama.cpp repo…"
+echo "==> Pull latest from local llama.cpp repo…"
 git -C "$repo" pull --rebase
+
+echo "==> Clear build dir…"
+rm -rf $build_dir
 
 echo "==> Generate llama.cp cmake build files…"
 # DLLAMA_NATIVE=OFF for virtualbox
