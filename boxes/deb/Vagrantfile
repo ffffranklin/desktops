@@ -60,6 +60,7 @@ Vagrant.configure("2") do |config|
   # If you use this you may want to enable additional shared subfolders as
   # shown above.
   # config.vm.synced_folder ".", "/vagrant", disabled: true
+    config.vm.synced_folder ".", "/vagrant", type: "rsync"
 
   # Provider-specific configuration so you can fine-tune various
   # backing providers for Vagrant. These expose provider-specific options.
@@ -87,16 +88,7 @@ Vagrant.configure("2") do |config|
     sudo apt-get install -y build-essential procps curl file git
 
     # Install homebrew
-    sudo mkdir -p /home/linuxbrew/.linuxbrew
-    sudo git clone --depth=1 https://github.com/Homebrew/brew /home/linuxbrew/.linuxbrew/Homebrew
-    sudo mkdir -p /home/linuxbrew/.linuxbrew/bin
-    sudo ln -s ../Homebrew/bin/brew /home/linuxbrew/.linuxbrew/bin/brew
-    sudo chown -R $(whoami) /home/linuxbrew/.linuxbrew
+    /vagrant/scripts/install_homebrew.sh
 
-    echo 'eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"' >> ~/.profile
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-
-    brew --version
-    brew doctor
   SHELL
 end
