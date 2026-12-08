@@ -5,7 +5,7 @@
 
 set -e
 
-cd "/vagrant"
+cd "/vagrant/homebrew"
 
 if [ -f "Brewfile" ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
@@ -16,3 +16,5 @@ if [ -f "Brewfile" ]; then
     brew bundle
   }
 fi
+
+cd "-"
