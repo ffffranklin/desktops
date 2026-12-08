@@ -74,8 +74,10 @@ Vagrant.configure("2") do |config|
     vb.gui = true 
   
     # Customize the amount of memory on the VM:
-    # vb.memory = "1024"
-    vb.memory = "4096"
+    # vb.memory = "1024" # 1GB
+    # vb.memory = "4096" # 4GB
+    # vb.memory = "17203" # 16.8GB
+    vb.memory = "22528" # 22GB
     vb.cpus = 4
   end
 
